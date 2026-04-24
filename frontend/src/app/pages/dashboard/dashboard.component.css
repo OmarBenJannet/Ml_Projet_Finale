@@ -1,0 +1,74 @@
+/* Dashboard styles */
+.page-intro { margin-bottom: 2rem; }
+
+.dash-hero {
+  padding: 2rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(249,115,22,0.06));
+  border: 1px solid rgba(94,234,212,0.15);
+  margin-bottom: 2rem;
+}
+.dash-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #e8edf4;
+}
+.dash-hero p {
+  margin: 0;
+  color: #8b9cb3;
+  max-width: 42rem;
+  line-height: 1.6;
+}
+
+/* Tiles */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.15rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: #161f2c;
+  border: 1px solid rgba(94,234,212,0.1);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.tile:hover {
+  border-color: rgba(245,158,11,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.tile-highlight {
+  border-color: rgba(245,158,11,0.2);
+  background: linear-gradient(145deg, #161f2c, rgba(245,158,11,0.05));
+}
+
+.tile-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.tile h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e8edf4;
+}
+.tile p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #8b9cb3;
+  flex: 1;
+  line-height: 1.5;
+}
+.tile-cta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f59e0b;
+}

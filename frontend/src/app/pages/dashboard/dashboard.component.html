@@ -1,0 +1,36 @@
+<div class="page-intro">
+  <div class="dash-hero">
+    <h1>Bienvenue, {{ auth.user()?.name }} 👋</h1>
+    <p>Votre plateforme BI unifié : explorez vos données fournisseurs via quatre profils décideur. Sélectionnez un module dans la barre latérale pour commencer.</p>
+  </div>
+</div>
+
+<div class="tile-grid">
+  <a class="tile" routerLink="/finance">
+    <span class="tile-icon">📊</span>
+    <h3>Finance</h3>
+    <p>Tableaux de bord financiers, analyse des coûts et suivi budgétaire.</p>
+    <span class="tile-cta">Explorer →</span>
+  </a>
+
+  <a class="tile tile-highlight" routerLink="/supply-chain/classification">
+    <span class="tile-icon">🔗</span>
+    <h3>Supply Chain</h3>
+    <p>Classification, clustering, régression et prévisions temporelles pour le pilotage fournisseurs.</p>
+    <span class="tile-cta">Explorer →</span>
+  </a>
+
+  <a class="tile" routerLink="/vente">
+    <span class="tile-icon">💰</span>
+    <h3>Vente</h3>
+    <p>Analyse des performances commerciales, tendances et segmentation clients.</p>
+    <span class="tile-cta">Explorer →</span>
+  </a>
+
+  <a class="tile" routerLink="/executive">
+    <span class="tile-icon">👔</span>
+    <h3>Executive</h3>
+    <p>Vue synthétique pour la direction : KPIs clés, alertes et indicateurs stratégiques.</p>
+    <span class="tile-cta">Explorer →</span>
+  </a>
+</div>

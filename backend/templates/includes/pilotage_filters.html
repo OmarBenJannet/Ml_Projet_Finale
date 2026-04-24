@@ -1,0 +1,28 @@
+{% if selected_id is not none %}
+{% set sid_cur = selected_id %}
+{% elif request.form.get('id_fournisseur') %}
+{% set sid_cur = request.form.get('id_fournisseur')|int %}
+{% elif fournisseurs %}
+{% set sid_cur = fournisseurs[0].id_fournisseur %}
+{% else %}
+{% set sid_cur = 0 %}
+{% endif %}
+<div class="filter-bar">
+  <div class="field">
+    <label class="field-label">Fournisseur</label>
+    <select name="id_fournisseur" required>
+      {% for f in fournisseurs %}
+      <option value="{{ f.id_fournisseur }}" {% if f.id_fournisseur == sid_cur %}selected{% endif %}>{{ f.nom_fournisseur }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label class="field-label">Date de début (période)</label>
+    <input type="date" name="date_debut" value="{{ request.form.get('date_debut', date_debut_default) }}">
+  </div>
+  <div class="field">
+    <label class="field-label">Date de fin</label>
+    <input type="date" name="date_fin" value="{{ request.form.get('date_fin', date_fin_default) }}">
+  </div>
+</div>
+<p class="field-hint" style="margin-top:-0.75rem;margin-bottom:1.25rem">Les dates affinent les agrégats chargés depuis la base configurée (<code>SQL_DATABASE</code>, ex. <strong>Sougui_DWH</strong> ou <strong>Sougui_DWH_</strong>).</p>

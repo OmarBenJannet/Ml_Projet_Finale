@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Criticité — Pilotage Achat{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <h1>Classification (Diagnostic de Risque)</h1>
+  <p><strong>Objectif :</strong> Déterminer si un fournisseur est stratégique ou standard. Cela permet d'adapter votre stratégie de négociation et de sécuriser vos approvisionnements critiques.</p>
+</div>
+
+{% if db_error %}
+<div class="alert">{{ db_error }}</div>
+{% endif %}
+
+<form method="post">
+  {% include "includes/pilotage_filters.html" %}
+
+  <div class="card-inputs">
+    <h2>Indicateurs pour la décision</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label class="field-label">Volume d’achat (CA cumulé, TND)</label>
+        <input type="number" step="0.01" name="volume_achat" value="{{ request.form.get('volume_achat', '') }}" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Impact sur la production (1–10)</label>
+        <input type="number" name="impact_production" min="1" max="10" value="{{ request.form.get('impact_production', '5') }}" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Score de dépendance (1–10)</label>
+        <input type="number" name="score_dependance" min="1" max="10" value="{{ request.form.get('score_dependance', '5') }}" required>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-decide" {% if not models.classification %}disabled title="Lancez train_pilotage_models.py"{% endif %}>Lancer l’analyse décisionnelle</button>
+</form>
+
+{% if err_run %}
+<div class="alert" style="margin-top:1rem">{{ err_run }}</div>
+{% endif %}
+
+{% if result %}
+<div class="results-panel">
+  <h2>Résultat</h2>
+  {% if result.strategique %}
+  <div class="badge-label strat">Stratégique</div>
+  {% else %}
+  <div class="badge-label std">Standard</div>
+  {% endif %}
+
+  <div class="gauges">
+    <div>
+      <div class="gauge-label"><span>Probabilité Standard</span><span>{{ result.proba_standard_pct }}%</span></div>
+      <div class="gauge" style="--pct: {{ result.proba_standard_pct }}"></div>
+    </div>
+    <div>
+      <div class="gauge-label"><span>Probabilité Stratégique</span><span>{{ result.proba_strategique_pct }}%</span></div>
+      <div class="gauge" style="--pct: {{ result.proba_strategique_pct }}"></div>
+    </div>
+  </div>
+
+  <div class="reco-box">
+    {{ result.recommandation }}
+    <div class="reco-short">{{ result.recommandation_courte }}</div>
+  </div>
+
+  <div class="confidence-meter">
+    <div class="conf-label">
+      <span>Indice de Confiance IA</span>
+      <span class="conf-value">{{ result.confiance }}%</span>
+    </div>
+    <div class="conf-bar-bg">
+      <div class="conf-bar-fill" style="width: {{ result.confiance }}%"></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+pilotageInit(function (j) {
+  var v = document.querySelector("[name=volume_achat]");
+  var i = document.querySelector("[name=impact_production]");
+  var d = document.querySelector("[name=score_dependance]");
+  if (v && j.volume_achat != null) v.value = j.volume_achat;
+  if (i && j.impact_production != null) i.value = j.impact_production;
+  if (d && j.score_dependance != null) d.value = j.score_dependance;
+});
+</script>
+{% endblock %}

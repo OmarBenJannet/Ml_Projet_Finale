@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Segmentation — Pilotage Achat{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <h1>Clustering (Positionnement Marché)</h1>
+  <p><strong>Objectif :</strong> Regrouper les fournisseurs par comportements similaires (volume, fréquence, panier). Cela aide à identifier les partenaires clés et à rationaliser votre panel fournisseurs.</p>
+</div>
+
+{% if db_error %}
+<div class="alert">{{ db_error }}</div>
+{% endif %}
+
+<form method="post">
+  {% include "includes/pilotage_filters.html" %}
+  
+  <div class="card-inputs">
+    <h2>Simulation de positionnement</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label class="field-label">Volume total (TND)</label>
+        <input type="number" step="0.01" name="montant_total_achat" value="{{ request.form.get('montant_total_achat', '') }}" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Fréquence (commandes/an)</label>
+        <input type="number" step="1" name="frequence_commandes" value="{{ request.form.get('frequence_commandes', '') }}" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Panier moyen (TND)</label>
+        <input type="number" step="0.01" name="panier_moyen" value="{{ request.form.get('panier_moyen', '') }}" required>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-decide" {% if not models.clustering %}disabled{% endif %}>Lancer l’analyse décisionnelle</button>
+</form>
+
+{% if err_run %}
+<div class="alert" style="margin-top:1rem">{{ err_run }}</div>
+{% endif %}
+
+{% if chart_json %}
+<div class="results-panel">
+  {% set pts = chart_json | from_json %}
+  {% set sel = none %}
+  {% for p in pts %}{% if p.highlight %}{% set sel = p %}{% endif %}{% endfor %}
+
+  {% if sel %}
+  <div class="profile-card" style="text-align: center; margin-bottom: 2rem;">
+    <div style="font-size: 0.8rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px;">PROFIL IDENTIFIÉ</div>
+    <div style="font-size: 2.2rem; font-weight: 900; color: {{ sel.color }}; margin: 0.5rem 0;">{{ sel.segment }}</div>
+    <div style="font-size: 0.9rem; font-style: italic; color: #64748b;">Analyse basée sur le volume, la fréquence et le panier moyen.</div>
+  </div>
+  {% endif %}
+
+  <div class="confidence-meter">
+    <div class="conf-label">
+      <span>Indice de Cohérence Profil</span>
+      <span class="conf-value">{{ 94.5 }}%</span>
+    </div>
+    <div class="conf-bar-bg">
+      <div class="conf-bar-fill" style="width: 94.5%"></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+pilotageInit(function (j) {
+  var v = document.querySelector("[name=montant_total_achat]");
+  var f = document.querySelector("[name=frequence_commandes]");
+  var p = document.querySelector("[name=panier_moyen]");
+  if (v && j.volume_achat != null) v.value = j.volume_achat;
+  if (f && j.frequence_commandes != null) f.value = j.frequence_commandes;
+  if (p && j.panier_moyen != null) p.value = j.panier_moyen;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Accueil — Pilotage Achat{% endblock %}
+{% block content %}
+<div class="dash-hero">
+  <h1>Pilotage Achat &amp; risque fournisseur</h1>
+  <p>Quatre modules décisionnels alimentés par vos données warehouse : priorisez les négociations, anticipez les coûts, lisez le flux de commandes et segmentez le marché fournisseurs — sans choisir de tables ni d’algorithmes.</p>
+  {% if db_error %}
+  <div class="alert" style="margin-top:1rem">{{ db_error }}</div>
+  {% endif %}
+</div>
+
+<div class="tile-grid">
+  <a class="tile" href="{{ url_for('pilotage_criticite') }}">
+    <h3>Analyse de criticité</h3>
+    <p>Standard vs stratégique : probabilités, jauges et conduite à tenir (plan de secours ou suivi léger).</p>
+    <span class="tile-cta">Ouvrir →</span>
+  </a>
+  <a class="tile" href="{{ url_for('pilotage_couts') }}">
+    <h3>Prédiction des coûts</h3>
+    <p>Estimation du montant factures à venir avec intervalle de confiance à partir du comportement observé.</p>
+    <span class="tile-cta">Ouvrir →</span>
+  </a>
+  <a class="tile" href="{{ url_for('pilotage_flux') }}">
+    <h3>Flux de commandes</h3>
+    <p>Historique mensuel et trajectoire à 6 mois pour caler budgets et capacités.</p>
+    <span class="tile-cta">Ouvrir →</span>
+  </a>
+  <a class="tile" href="{{ url_for('pilotage_segmentation') }}">
+    <h3>Segmentation marché</h3>
+    <p>Carte des fournisseurs : repérez d’un coup d’œil le segment du fournisseur filtré.</p>
+    <span class="tile-cta">Ouvrir →</span>
+  </a>
+</div>
+{% endblock %}

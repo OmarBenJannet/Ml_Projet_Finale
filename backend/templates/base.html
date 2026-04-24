@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pilotage Achat{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='pilotage.css') }}">
+</head>
+<body class="pilotage-body">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">Pilotage Achat</span>
+      <span class="brand-tag">Risque &amp; fournisseurs</span>
+    </div>
+    <div>
+      <div class="nav-section">Modules décisionnels</div>
+      <ul class="nav-list">
+        <li><a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">Accueil</a></li>
+        <li><a href="{{ url_for('pilotage_criticite') }}" class="{{ 'active' if request.endpoint == 'pilotage_criticite' else '' }}">Diagnostic de Risque</a></li>
+        <li><a href="{{ url_for('pilotage_couts') }}" class="{{ 'active' if request.endpoint == 'pilotage_couts' else '' }}">Simulation Budgétaire</a></li>
+        <li><a href="{{ url_for('pilotage_flux') }}" class="{{ 'active' if request.endpoint == 'pilotage_flux' else '' }}">Alerte Flux &amp; Rupture</a></li>
+        <li><a href="{{ url_for('pilotage_segmentation') }}" class="{{ 'active' if request.endpoint == 'pilotage_segmentation' else '' }}">Positionnement Marché</a></li>
+      </ul>
+    </div>
+    {% if models is defined %}
+    <div class="model-status">
+      <div class="nav-section">Modèles</div>
+      <ul class="status-dots">
+        <li class="{{ 'ok' if models.get('classification') else 'miss' }}" title="Classification">Cls</li>
+        <li class="{{ 'ok' if models.get('regression') else 'miss' }}" title="Régression">Reg</li>
+        <li class="{{ 'ok' if models.get('clustering') else 'miss' }}" title="Clustering">Seg</li>
+      </ul>
+    </div>
+    {% endif %}
+  </aside>
+  <div class="main-wrap">
+    {% block content %}{% endblock %}
+  </div>
+</div>
+<script src="{{ url_for('static', filename='pilotage.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

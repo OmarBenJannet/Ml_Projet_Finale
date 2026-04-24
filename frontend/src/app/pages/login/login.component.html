@@ -1,0 +1,71 @@
+<div class="login-page">
+  <!-- Ambient background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-icon">◆</span>
+      <h1>Sougui BI</h1>
+      <p class="brand-sub">Plateforme décisionnelle intelligente</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      @if (error()) {
+        <div class="login-error">
+          <span class="error-icon">⚠</span>
+          {{ error() }}
+        </div>
+      }
+
+      <div class="field">
+        <label for="email">Adresse email</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="admin&#64;sougui.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="loading() || !email || !password"
+        id="login-submit"
+      >
+        @if (loading()) {
+          <span class="spinner"></span>
+          Connexion...
+        } @else {
+          Se connecter →
+        }
+      </button>
+
+      <p class="login-hint">Démo : admin&#64;sougui.com / admin123</p>
+    </form>
+  </div>
+</div>

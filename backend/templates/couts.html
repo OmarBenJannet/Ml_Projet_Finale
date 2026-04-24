@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Coûts — Pilotage Achat{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <h1>Regression (Simulation Budgétaire)</h1>
+  <p><strong>Objectif :</strong> Prédire le montant des dépenses futures avec un fournisseur en fonction des volumes prévus et des conditions de paiement. Utile pour la planification budgétaire précise.</p>
+</div>
+
+{% if db_error %}
+<div class="alert">{{ db_error }}</div>
+{% endif %}
+
+<form method="post">
+  {% include "includes/pilotage_filters.html" %}
+
+  <div class="card-inputs">
+    <h2>Hypothèses de scénario</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label class="field-label">Quantités prévues (volume de lignes / commandes)</label>
+        <input type="number" step="1" name="quantites_prevues" value="{{ request.form.get('quantites_prevues', '') }}" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Délai de paiement (jours)</label>
+        <input type="number" step="1" name="delai_paiement" value="{{ request.form.get('delai_paiement', '45') }}" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Panier moyen (TND)</label>
+        <input type="number" step="0.01" name="panier_moyen" value="{{ request.form.get('panier_moyen', '') }}" required>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-decide" {% if not models.regression %}disabled{% endif %}>Lancer l’analyse décisionnelle</button>
+</form>
+
+{% if err_run %}
+<div class="alert" style="margin-top:1rem">{{ err_run }}</div>
+{% endif %}
+
+{% if result %}
+<div class="results-panel">
+  <h2>Résultat</h2>
+  <p class="cost-band">Montant total prédit (TND)</p>
+  <p class="cost-hero">{{ "%.2f"|format(result.montant_predit) }}</p>
+  <p class="cost-band">Intervalle approximatif (± erreur modèle) : <strong>{{ "%.2f"|format(result.ic_bas) }}</strong> — <strong>{{ "%.2f"|format(result.ic_haut) }}</strong> TND</p>
+  <p class="field-hint">RMSE de calibration : {{ result.rmse }} TND — à utiliser comme ordre de grandeur pour le budget.</p>
+
+  <div class="confidence-meter">
+    <div class="conf-label">
+      <span>Fiabilité de l'estimation</span>
+      <span class="conf-value">{{ result.confiance_pct }}%</span>
+    </div>
+    <div class="conf-bar-bg">
+      <div class="conf-bar-fill" style="width: {{ result.confiance_pct }}%"></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+pilotageInit(function (j) {
+  var q = document.querySelector("[name=quantites_prevues]");
+  var d = document.querySelector("[name=delai_paiement]");
+  var p = document.querySelector("[name=panier_moyen]");
+  if (q && j.quantites_prevues_default != null) q.value = j.quantites_prevues_default;
+  if (d && j.delai_paiement_default != null) d.value = j.delai_paiement_default;
+  if (p && j.panier_moyen != null) p.value = j.panier_moyen;
+});
+</script>
+{% endblock %}

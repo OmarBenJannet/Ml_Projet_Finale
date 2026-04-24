@@ -1,0 +1,245 @@
+/* Complément métier : filtres, jauges, badges */
+.pilotage-body .sidebar {
+  background: linear-gradient(180deg, #0f1620 0%, #121a28 100%);
+}
+
+.model-status {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.status-dots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.status-dots li {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+
+.status-dots li.ok {
+  background: rgba(52, 211, 153, 0.2);
+  color: #6ee7b7;
+}
+
+.status-dots li.miss {
+  background: rgba(248, 113, 113, 0.15);
+  color: #fca5a5;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 900px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-inputs {
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
+.card-inputs h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.btn-decide {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #0b0f14;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  box-shadow: 0 8px 28px rgba(249, 115, 22, 0.35);
+  margin-top: 0.5rem;
+  transition: transform 0.12s;
+}
+
+.btn-decide:hover {
+  transform: translateY(-2px);
+}
+
+.btn-decide:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.results-panel {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: linear-gradient(145deg, rgba(22, 31, 44, 0.95), rgba(15, 20, 28, 0.98));
+}
+
+.results-panel h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.badge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.badge-label.strat {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.15));
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.badge-label.std {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.12));
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.gauge {
+  --pct: 50;
+  position: relative;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--bg-input);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.gauge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--pct) * 1%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #fbbf24);
+  transition: width 0.5s ease;
+}
+
+.gauge-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+.reco-box {
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 4px solid #fbbf24;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.reco-short {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cost-hero {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fcd34d;
+  margin: 0.5rem 0;
+}
+
+.cost-band {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.chart-wrap {
+  position: relative;
+  height: 360px;
+  margin-top: 1rem;
+}
+
+.scatter-wrap {
+  height: 420px;
+}
+
+/* AI Confidence Meter Styles */
+.confidence-meter {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.conf-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.conf-value {
+  color: #38bdf8;
+}
+
+.conf-bar-bg {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.conf-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}

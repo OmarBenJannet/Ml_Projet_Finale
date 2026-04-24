@@ -1,0 +1,6 @@
+{
+  "status": "error",
+  "error": "('08001', \"[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Erreur lors de la localisation de Server/Instance spécifié [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Délai d'attente de connexion expiré (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Une erreur liée au réseau ou spécifique à l'instance s'est produite lors de l'établissement d'une connexion à SQL Server. Le serveur est introuvable ou n'est pas accessible. Vérifiez si le nom de l'instance est correct et si SQL Server est configuré pour autoriser les connexions distantes. Pour plus d'informations, consultez la documentation en ligne de SQL Server. (-1)\")",
+  "tables": [],
+  "relations": []
+}

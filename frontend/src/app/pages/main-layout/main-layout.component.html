@@ -1,0 +1,122 @@
+<div class="layout" [class.collapsed]="sidebarCollapsed()">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <!-- Brand -->
+      <a routerLink="/home" class="brand" style="text-decoration: none;">
+        <span class="brand-diamond">◆</span>
+        <div class="brand-text" *ngIf="!sidebarCollapsed()">
+          <span class="brand-mark">SOUGUI</span>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="nav">
+        <span class="nav-section" *ngIf="!sidebarCollapsed()">Profils décideur</span>
+
+        <!-- Home -->
+        <a routerLink="/home" routerLinkActive="active" class="nav-item" id="nav-home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label" *ngIf="!sidebarCollapsed()">Accueil</span>
+        </a>
+
+        <!-- Finance -->
+        <a routerLink="/finance" routerLinkActive="active" class="nav-item" id="nav-finance">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label" *ngIf="!sidebarCollapsed()">Finance</span>
+        </a>
+
+        <!-- Supply Chain -->
+        <div class="nav-group">
+          <button
+            class="nav-item nav-dropdown-trigger"
+            [class.open]="supplyChainOpen()"
+            (click)="toggleSupplyChain()"
+            id="nav-supply-chain"
+          >
+            <span class="nav-icon">🔗</span>
+            <span class="nav-label" *ngIf="!sidebarCollapsed()">Supply Chain</span>
+            <span class="nav-chevron" *ngIf="!sidebarCollapsed()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="nav-dropdown" [class.open]="supplyChainOpen() && !sidebarCollapsed()">
+            <div class="nav-sub-section">
+              <button class="nav-sub-section-header clickable" (click)="togglePilotage()" [class.open]="pilotageOpen()">
+                <span class="header-icon">🎯</span>
+                <span class="header-text">Pilotage Décisionnel</span>
+                <span class="header-chevron">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              
+              <div class="nav-sub-section-content" [class.open]="pilotageOpen()">
+                <a routerLink="/supply-chain/classification" routerLinkActive="active" class="nav-sub-item" id="nav-classification">
+                  <span class="sub-dot"></span>
+                  <div class="sub-content">
+                    <span class="sub-label">Diagnostic de Risque</span>
+                  </div>
+                </a>
+                <a routerLink="/supply-chain/clustering" routerLinkActive="active" class="nav-sub-item" id="nav-clustering">
+                  <span class="sub-dot"></span>
+                  <div class="sub-content">
+                    <span class="sub-label">Positionnement Marché</span>
+                  </div>
+                </a>
+                <a routerLink="/supply-chain/regression" routerLinkActive="active" class="nav-sub-item" id="nav-regression">
+                  <span class="sub-dot"></span>
+                  <div class="sub-content">
+                    <span class="sub-label">Simulation Budgétaire</span>
+                  </div>
+                </a>
+                <a routerLink="/supply-chain/time-series" routerLinkActive="active" class="nav-sub-item" id="nav-time-series">
+                  <span class="sub-dot"></span>
+                  <div class="sub-content">
+                    <span class="sub-label">Alerte Flux & Rupture</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vente -->
+        <a routerLink="/vente" routerLinkActive="active" class="nav-item" id="nav-vente">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label" *ngIf="!sidebarCollapsed()">Vente</span>
+        </a>
+
+        <!-- Executive -->
+        <a routerLink="/executive" routerLinkActive="active" class="nav-item" id="nav-executive">
+          <span class="nav-icon">👔</span>
+          <span class="nav-label" *ngIf="!sidebarCollapsed()">Executive</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom -->
+    <div class="sidebar-bottom">
+      <div class="user-card" *ngIf="!sidebarCollapsed()">
+        <div class="user-avatar">{{ auth.user()?.name?.charAt(0) || 'U' }}</div>
+        <div class="user-info">
+          <span class="user-name">{{ auth.user()?.name }}</span>
+          <span class="user-role">{{ auth.user()?.role }}</span>
+        </div>
+      </div>
+      <button class="btn-logout" (click)="logout()" id="btn-logout" title="Se déconnecter">
+        <span class="logout-icon">⏻</span>
+        <span *ngIf="!sidebarCollapsed()">Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

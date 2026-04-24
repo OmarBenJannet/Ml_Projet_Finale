@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Flux — Pilotage Achat{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <h1>Time Series (Alerte Flux & Rupture)</h1>
+  <p><strong>Objectif :</strong> Anticiper les volumes de commandes sur les 6 prochains mois pour éviter les ruptures de stock ou les surstockages. Permet une gestion proactive de la chaîne logistique.</p>
+</div>
+
+{% if db_error %}
+<div class="alert">{{ db_error }}</div>
+{% endif %}
+
+<form method="post">
+  {% include "includes/pilotage_filters.html" %}
+  
+  <div class="card-inputs">
+    <h2>Paramètres de simulation</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label class="field-label">Ajustement futur (facteur 0.5 à 2.0)</label>
+        <input type="number" step="0.1" name="adjustment_factor" value="{{ request.form.get('adjustment_factor', '1.0') }}" required>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-decide">Lancer l’analyse décisionnelle</button>
+</form>
+
+{% if err_run %}
+<div class="alert" style="margin-top:1rem">{{ err_run }}</div>
+{% endif %}
+
+{% if chart_json %}
+<div class="results-panel">
+  <div class="risk-indicator" style="padding: 1.5rem; border-radius: 12px; text-align: center; background: {{ '#991b1b' if rupture.niveau == 'Élevé' else '#065f46' }}; margin-bottom: 1.5rem;">
+     <div style="font-size: 0.8rem; font-weight: 700; opacity: 0.8; letter-spacing: 1px;">RISQUE DE RUPTURE</div>
+     <div style="font-size: 1.8rem; font-weight: 900; margin: 0.5rem 0;">{{ rupture.niveau }}</div>
+     <div style="font-size: 0.9rem; font-style: italic;">{{ rupture.detail }}</div>
+  </div>
+
+  {% set chart_data = chart_json | from_json %}
+  <div class="confidence-meter">
+    <div class="conf-label">
+      <span>Indice de Confiance IA (Flux)</span>
+      <span class="conf-value">{{ chart_data.confiance }}%</span>
+    </div>
+    <div class="conf-bar-bg">
+      <div class="conf-bar-fill" style="width: {{ chart_data.confiance }}%"></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+pilotageInit(function (j) {
+  // Pas d'inputs spécifiques pour les flux à part le fournisseur et les dates
+});
+</script>
+{% endblock %}

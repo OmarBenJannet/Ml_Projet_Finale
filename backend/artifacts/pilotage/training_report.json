@@ -1,0 +1,12 @@
+{
+  "classification": {
+    "accuracy_holdout": 1.0
+  },
+  "regression": {
+    "rmse_holdout": 11876.36
+  },
+  "clustering": {
+    "k": 4,
+    "silhouette_note": "entra\u00een\u00e9"
+  }
+}
